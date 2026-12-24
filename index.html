@@ -1,106 +1,156 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Food Hub Mandla</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;color:#222;background:#fff}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #ddd}
-.logo{font-size:24px;font-weight:bold;color:#e94b35}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#252525;background:#fafafa}
+header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #ddd;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#e94b35}
 .logo span{color:#222}
-nav a{margin-left:15px;text-decoration:none;color:#333}
-.hero{background:#fff0e9;text-align:center;padding:65px 15px}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero h1 span{color:#e94b35}
-.hero p{color:#666;margin-bottom:25px}
-.search{max-width:500px;margin:auto;display:flex;background:white;padding:7px;border-radius:9px}
-.search input{flex:1;min-width:0;border:0;padding:12px;outline:none}
-.search button{background:#e94b35;color:white;border:0;padding:12px 20px;border-radius:7px}
-section{padding:35px 6%}
+.cart-btn{background:#e94b35;color:white;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
+.hero{text-align:center;background:#fff0e9;padding:55px 15px}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero span{color:#e94b35}
+.hero p{color:#666}
+section{padding:30px 5%}
 h2{margin-bottom:20px}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category{background:#fff5ef;text-align:center;padding:20px 5px;border-radius:12px;font-weight:bold}
-.category div{font-size:32px;margin-bottom:8px}
-.restaurants{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{border:1px solid #eee;border-radius:12px;overflow:hidden}
-.card img{width:100%;height:170px;object-fit:cover}
-.content{padding:14px}
-.content p{color:#777;margin-top:8px;font-size:14px}
-footer{background:#222;color:white;text-align:center;padding:25px}
-@media(max-width:650px){
-.hero h1{font-size:28px}
-.categories{grid-template-columns:repeat(2,1fr)}
-.restaurants{grid-template-columns:1fr}
-header{padding:15px 4%}
-.logo{font-size:19px}
-nav a{font-size:12px;margin-left:8px}
+.cat{background:#fff0e9;padding:18px 5px;text-align:center;border-radius:12px}
+.cat div{font-size:30px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.food{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 10px #ddd}
+.food img{width:100%;height:145px;object-fit:cover}
+.info{padding:13px}
+.info p{color:#777;font-size:13px;margin:8px 0}
+.price{font-weight:bold;font-size:18px}
+.add{width:100%;margin-top:12px;padding:11px;background:#e94b35;color:white;border:0;border-radius:7px;font-weight:bold}
+#cart{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 10px #ddd}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid #eee}
+.qty button{padding:5px 10px;background:#fff0e9;border:0;border-radius:5px}
+.total{font-size:21px;font-weight:bold;margin:18px 0}
+.checkout{width:100%;padding:14px;background:#17884d;color:white;border:0;border-radius:8px;font-weight:bold}
+footer{text-align:center;background:#222;color:white;padding:25px;margin-top:30px}
+@media(max-width:500px){
+.menu{grid-template-columns:repeat(2,1fr)}
+.food img{height:120px}
+.info{padding:10px}
+.info h3{font-size:15px}
+.hero h1{font-size:26px}
 }
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">Food Hub <span>Mandla</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#restaurants">Restaurants</a>
-</nav>
+<button class="cart-btn" onclick="document.getElementById('cart-section').scrollIntoView()">🛒 Cart (<span id="count">0</span>)</button>
 </header>
 
-<div class="hero" id="home">
-<h1>Delicious Food <span>At Your Doorstep!</span></h1>
+<div class="hero">
+<h1>Hungry? <span>Order Now!</span></h1>
 <p>Mandla ka apna food delivery platform ❤️</p>
-<div class="search">
-<input id="search" placeholder="Search your favourite food...">
-<button onclick="searchFood()">Search</button>
-</div>
 </div>
 
 <section>
-<h2>What's on your mind?</h2>
+<h2>Food Categories</h2>
 <div class="categories">
-<div class="category"><div>🍕</div>Pizza</div>
-<div class="category"><div>🍔</div>Burger</div>
-<div class="category"><div>🍗</div>Chicken</div>
-<div class="category"><div>🍛</div>Thali</div>
+<div class="cat"><div>🍕</div>Pizza</div>
+<div class="cat"><div>🍔</div>Burger</div>
+<div class="cat"><div>🍗</div>Chicken</div>
+<div class="cat"><div>🍛</div>Thali</div>
 </div>
 </section>
 
-<section id="restaurants">
-<h2>Popular Food Categories</h2>
-<div class="restaurants">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700" alt="Pizza">
-<div class="content"><h3>Pizza Special</h3><p>Delicious pizza and snacks</p></div>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Burger">
-<div class="content"><h3>Burger Corner</h3><p>Fresh burgers and fast food</p></div>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700" alt="Thali">
-<div class="content"><h3>Desi Food Corner</h3><p>Indian meals and thali</p></div>
-</div>
+<section>
+<h2>Popular Food Menu</h2>
+<div class="menu" id="menu"></div>
+</section>
+
+<section id="cart-section">
+<h2>🛒 Your Cart</h2>
+<div id="cart">
+<p>Your cart is empty.</p>
 </div>
 </section>
 
 <footer>
 <h3>Food Hub Mandla</h3>
 <p>Made with ❤️ for Mandla</p>
-<p>© 2026 Food Hub Mandla</p>
+<p>Demo Website | © 2026</p>
 </footer>
 
 <script>
-function searchFood(){
-let value=document.getElementById("search").value.trim();
-if(value){
-alert("Searching for: "+value);
-}else{
-alert("Please enter food name");
+const foods=[
+{name:"Margherita Pizza",price:199,emoji:"🍕",image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600"},
+{name:"Cheese Burger",price:129,emoji:"🍔",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"},
+{name:"Chicken Biryani",price:179,emoji:"🍗",image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600"},
+{name:"Veg Thali",price:149,emoji:"🍛",image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"},
+{name:"French Fries",price:89,emoji:"🍟",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600"},
+{name:"Sandwich",price:99,emoji:"🥪",image:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600"}
+];
+
+let cart={};
+
+function showMenu(){
+document.getElementById("menu").innerHTML=foods.map((f,i)=>`
+<div class="food">
+<img src="${f.image}" alt="${f.name}">
+<div class="info">
+<h3>${f.emoji} ${f.name}</h3>
+<p>Fresh and delicious food</p>
+<div class="price">₹${f.price}</div>
+<button class="add" onclick="addToCart(${i})">ADD TO CART +</button>
+</div>
+</div>`).join("");
 }
+
+function addToCart(i){
+cart[i]=(cart[i]||0)+1;
+showCart();
 }
+
+function changeQty(i,amount){
+cart[i]+=amount;
+if(cart[i]<=0)delete cart[i];
+showCart();
+}
+
+function showCart(){
+let keys=Object.keys(cart);
+let count=keys.reduce((sum,i)=>sum+cart[i],0);
+document.getElementById("count").innerText=count;
+let total=keys.reduce((sum,i)=>sum+foods[i].price*cart[i],0);
+
+if(!keys.length){
+document.getElementById("cart").innerHTML="<p>Your cart is empty.</p>";
+return;
+}
+
+document.getElementById("cart").innerHTML=`
+${keys.map(i=>`
+<div class="cart-item">
+<div><b>${foods[i].name}</b><br>₹${foods[i].price*cart[i]}</div>
+<div class="qty">
+<button onclick="changeQty(${i},-1)">−</button>
+${cart[i]}
+<button onclick="changeQty(${i},1)">+</button>
+</div>
+</div>`).join("")}
+<div class="total">Total: ₹${total}</div>
+<button class="checkout" onclick="checkout()">Demo Checkout</button>`;
+}
+
+function checkout(){
+alert("This is a demo checkout. Real ordering will be added later!");
+}
+
+showMenu();
+showCart();
 </script>
+
 </body>
 </html>
