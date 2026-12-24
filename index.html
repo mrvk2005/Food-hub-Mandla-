@@ -3,93 +3,65 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Food Hub Mandla</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>Food Hub Mandla | Order Food Online</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#fffaf5;color:#202020}
-header{background:#171717;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:22px;font-weight:900}.logo span{color:#ff701f}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--orange:#ff701f;--dark:#171717;--cream:#fffaf5}
+body{font-family:Arial,sans-serif;background:var(--cream);color:#222}
+button{cursor:pointer;font-family:inherit}
+header{background:var(--dark);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;gap:12px}
+.logo{font-size:22px;font-weight:900}.logo span{color:var(--orange)}
 .location{font-size:12px;color:#ddd;margin-top:5px}
-button{cursor:pointer}
-.cartbtn,.add,.checkout{background:#ff701f;color:white;border:0;border-radius:8px;padding:11px 15px;font-weight:bold}
-.hero{padding:65px 6%;background:linear-gradient(90deg,#111e,#1117),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400') center/cover;color:white}
-.hero h1{font-size:clamp(34px,6vw,58px);max-width:650px;line-height:1.1}
+.cartbtn{background:var(--orange);color:white;border:0;border-radius:10px;padding:13px 17px;font-weight:bold}
+.hero{padding:65px 6%;color:white;background:linear-gradient(90deg,#111e,#1118),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400') center/cover}
+.hero h1{font-size:clamp(34px,6vw,58px);max-width:650px;line-height:1.12}
 .hero h1 span{color:#ff873c}
-.hero p{margin:15px 0}
-.search{display:flex;max-width:500px;margin-top:22px}
-.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px 0 0 8px}
-.search button{border:0;background:#ff701f;color:white;padding:0 20px;border-radius:0 8px 8px 0}
-section{padding:32px 5%}
-h2{margin-bottom:20px}
-.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px}
-.category{border:.category{
-  border:1px solid #ddd;
-  background:white;
-  border-radius:30px;
-  padding:14px 22px;
-  white-space:nowrap;
-  font-size:18px;
-  font-weight:700;
-} }
-.category.active{background:#ff701f;color:white;border-color:#ff701f}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.food{background:white;border-radius:14px;overflow:hidden;border:1px solid #eee;box-shadow:0 4px 16px #0000000b}
-.food img{width:100%;height:150px;object-fit:cover;background:#eee}
-.info{padding:13px}
-.info h3{font-size:16px;margin-bottom:7px}
-.info p{font-size:12px;color:#777;min-height:28px}
-.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
-.price{font-weight:bold;font-size:18px}
-.add{padding:9px 13px}
-footer{background:#171717;color:white;text-align:center;padding:30px}
-footer span{color:#ff701f}
-.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;justify-content:flex-end}
+.hero p{margin:17px 0;font-size:16px}
+.search{display:flex;max-width:520px;margin-top:24px}
+.search input{flex:1;min-width:0;padding:16px;border:0;border-radius:9px 0 0 9px;font-size:15px;outline:none}
+.search button{background:var(--orange);color:white;border:0;padding:0 22px;border-radius:0 9px 9px 0;font-weight:bold}
+section{padding:30px 5%}
+.section-title{font-size:27px;margin-bottom:18px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.category{flex:0 0 auto;padding:11px 18px;font-size:16px;font-weight:600;border:1.5px solid var(--orange);border-radius:30px;background:white;color:#222;white-space:nowrap}
+.category.active{background:var(--orange);color:white}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.food-card{background:white;border:1px solid #eee;border-radius:14px;overflow:hidden;box-shadow:0 4px 15px #0000000b}
+.food-card img{width:100%;height:155px;object-fit:cover;background:#eee;display:block}
+.food-info{padding:13px}
+.food-info h3{font-size:16px;margin-bottom:7px}
+.food-info p{font-size:12px;color:#777;min-height:28px}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{font-size:18px;font-weight:bold}
+.add{background:var(--orange);color:white;border:0;border-radius:7px;padding:9px 14px;font-weight:bold}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:#777}
+footer{background:var(--dark);color:white;text-align:center;padding:30px 15px;margin-top:30px}
+footer span{color:var(--orange)}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20;justify-content:flex-end}
 .overlay.show{display:flex}
-.panel{background:white;width:min(420px,100%);height:100%;padding:22px;overflow:auto}
-.panelhead{display:flex;justify-content:space-between;margin-bottom:20px}
-.close{border:0;padding:9px 12px;border-radius:50%}
-.cartitem{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #eee}
-.qty{display:flex;align-items:center;gap:9px}
-.qty button{padding:6px 10px;border:0;border-radius:5px}
+.cart-panel{background:white;width:min(420px,100%);height:100%;padding:22px;overflow-y:auto}
+.cart-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;border-radius:50%;padding:10px;background:#eee}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eee}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{border:0;background:#eee;border-radius:5px;padding:7px 11px}
 .total{font-size:22px;font-weight:bold;margin:25px 0}
-.checkout{width:100%;padding:15px;font-size:16px}
+.checkout{width:100%;padding:15px;background:var(--orange);color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold}
 .note{font-size:12px;color:#777;margin-top:12px}
 @media(max-width:500px){
- .logo{font-size:17px}
- .hero{padding:45px 5%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .food img{height:115px}
- .info{padding:10px}
- .info h3{font-size:14px}
- .price{font-size:15px}
- .add{padding:8px}
+header{padding:13px 4%}.logo{font-size:18px}.cartbtn{padding:12px;font-size:13px}
+.hero{padding:48px 5%}section{padding:25px 5%}
+.section-title{font-size:24px}.categories{gap:9px}
+.category{padding:10px 16px;font-size:15px}
+.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food-card img{height:120px}.food-info{padding:10px}
+.food-info h3{font-size:14px}.food-info p{font-size:11px}
+.price{font-size:15px}.add{padding:8px 11px;font-size:12px}
 }
-
-.categories {
-  display: flex !important;
-  gap: 14px !important;
-  overflow-x: auto !important;
-  padding: 8px 0 18px !important;
-}
-
-.category {
-  flex: 0 0 auto !important;
-  padding: 15px 25px !important;
-  font-size: 19px !important;
-  font-weight: 700 !important;
-  font-family: Arial, sans-serif !important;
-  border: 2px solid #ff701f !important;
-  border-radius: 35px !important;
-  background: white !important;
-  color: #222 !important;
-}
-
-.category.active {
-  background: #ff701f !important;
-  color: white !important;
-  }
-         </style>
+</style>
 </head>
 <body>
 
@@ -105,147 +77,167 @@ footer span{color:#ff701f}
  <h1>Good Food. <span>Good Mood.</span></h1>
  <p>Your favourite food, delivered to your doorstep in Mandla!</p>
  <div class="search">
-  <input id="search" placeholder="Search your favourite food..." oninput="render()">
-  <button onclick="render()">Search</button>
+  <input id="search" placeholder="Search pizza, burger, momos..." oninput="renderFoods()">
+  <button onclick="renderFoods()">Search</button>
  </div>
 </div>
 
 <section>
- <h2>Explore Categories 🍽️</h2>
+ <h2 class="section-title">Explore Categories 🍽️</h2>
  <div class="categories" id="categories"></div>
 </section>
 
 <section>
- <h2>Popular Food Items 🔥</h2>
- <div class="grid" id="foods"></div>
+ <h2 class="section-title">Popular Food Items 🔥</h2>
+ <div class="food-grid" id="foodGrid"></div>
 </section>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
- <div class="panel">
-  <div class="panelhead">
+ <div class="cart-panel">
+  <div class="cart-heading">
    <h2>Your Cart 🛒</h2>
    <button class="close" onclick="closeCart()">✕</button>
   </div>
-  <div id="items"></div>
+  <div id="cartItems"></div>
   <div class="total">Total: ₹<span id="total">0</span></div>
   <button class="checkout" onclick="checkout()">Proceed to Checkout</button>
-  <p class="note">Demo checkout only. Real ordering and payment are not active yet.</p>
+  <p class="note">Demo checkout only. Real orders and payments are not active yet.</p>
  </div>
 </div>
 
 <footer>
  <h2>FOOD HUB <span>MANDLA</span></h2>
- <p>Your city, your food, your Food Hub ❤️</p>
- <p style="margin-top:12px;font-size:12px">© 2026 Food Hub Mandla</p>
+ <p style="margin-top:10px">Your city, your food, your Food Hub ❤️</p>
+ <p style="font-size:12px;margin-top:10px">© 2026 Food Hub Mandla</p>
 </footer>
 
 <script>
-const photos=[
-"photo-1579751626657-72bc17010498",
-"photo-1568901346375-23c9450c58cd",
-"photo-1563379091339-03246963d96a",
-"photo-1546833999-b9f581a1996d",
-"photo-1573080496219-bb080dd4f877",
-"photo-1606313564200-e75d5e30476c",
-"photo-1631452180519-c014fe946bc7",
-"photo-1668236543090-82eba5ee5976",
-"photo-1563245372-f21724e3856d",
-"photo-1626132647523-66f5bf380027",
-"photo-1606491956689-2ea866880c84",
-"photo-1666190092159-3b3c8f7e3e11",
-"photo-1528735602780-2552fd46c7af",
-"photo-1473093295043-cdd812d0e601",
-"photo-1544025162-d76694265947",
-"photo-1601050690597-df0568f70950",
-"photo-1599487488170-d11ec9c172f0",
-"photo-1461023058943-07fcbe16d735",
-"photo-1563805042-7684c019e1cb",
-"photo-1512058564366-18510be2db19",
-"photo-1546833999-b9f581a1996d",
-"photo-1626700051175-6818013e1d4f",
-"photo-1513104890138-7c749659a591",
-"photo-1550547660-d9450f859349",
-"photo-1589302168068-964664d93dc0",
-"photo-1572490122747-3968b75cc699",
-"photo-1606313564200-e75d5e30476c",
-"photo-1585032226651-759b368d7246",
-"photo-1573140247632-f8fd74997d5c",
-"photo-1603133872878-684f208fb84b"
+const data=[
+["Margherita Pizza",199,"Pizza","photo-1579751626657-72bc17010498"],
+["Farmhouse Pizza",249,"Pizza","photo-1513104890138-7c749659a591"],
+["Paneer Pizza",229,"Pizza","photo-1513104890138-7c749659a591"],
+["Garlic Bread",89,"Pizza","photo-1573140247632-f8fd74997d5c"],
+["Cheese Burger",129,"Burger","photo-1568901346375-23c9450c58cd"],
+["Double Cheese Burger",179,"Burger","photo-1550547660-d9450f859349"],
+["Chicken Burger",169,"Burger","photo-1568901346375-23c9450c58cd"],
+["Chicken Biryani",179,"Biryani","photo-1563379091339-03246963d96a"],
+["Veg Biryani",149,"Biryani","photo-1589302168068-964664d93dc0"],
+["Chicken Fried Rice",159,"Rice","photo-1603133872878-684f208fb84b"],
+["Jeera Rice",99,"Rice","photo-1512058564366-18510be2db19"],
+["Plain Rice",69,"Rice","photo-1512058564366-18510be2db19"],
+["Veg Pulao",119,"Rice","photo-1512058564366-18510be2db19"],
+["Aloo Matar Sabji + Rice",129,"Indian Thali","photo-1546833999-b9f581a1996d"],
+["Aloo Paratha",79,"Paratha","photo-1565557623262-b51c2513a641"],
+["Paneer Ki Sabji",179,"Indian","photo-1631452180519-c014fe946bc7"],
+["Matar Paneer",189,"Indian","photo-1631452180519-c014fe946bc7"],
+["Paneer Butter Masala",199,"Indian","photo-1631452180519-c014fe946bc7"],
+["Shahi Paneer",209,"Indian","photo-1631452180519-c014fe946bc7"],
+["Kadai Paneer",199,"Indian","photo-1631452180519-c014fe946bc7"],
+["Palak Paneer",179,"Indian","photo-1631452180519-c014fe946bc7"],
+["Mix Veg",139,"Indian","photo-1546833999-b9f581a1996d"],
+["Aloo Gobi",129,"Indian","photo-1546833999-b9f581a1996d"],
+["Dal Tadka",119,"Dal","photo-1546833999-b9f581a1996d"],
+["Dal Fry",109,"Dal","photo-1546833999-b9f581a1996d"],
+["Dal Makhani",159,"Dal","photo-1546833999-b9f581a1996d"],
+["Veg Thali",149,"Indian Thali","photo-1546833999-b9f581a1996d"],
+["Roti",10,"Roti & Bread","photo-1626074353765-517a681e40be"],
+["Butter Roti",15,"Roti & Bread","photo-1626074353765-517a681e40be"],
+["Butter Naan",35,"Roti & Bread","photo-1626074353765-517a681e40be"],
+["Plain Paratha",39,"Paratha","photo-1565557623262-b51c2513a641"],
+["Masala Dosa",99,"South Indian","photo-1668236543090-82eba5ee5976"],
+["Idli Sambhar",69,"South Indian","photo-1668236543090-82eba5ee5976"],
+["Poha",30,"Breakfast","photo-1547592180-85f173990554"],
+["Samosa",20,"Snacks","photo-1601050690597-df0568f70950"],
+["Kachori",25,"Snacks","photo-1601050690597-df0568f70950"],
+["Pav Bhaji",109,"Snacks","photo-1606491956689-2ea866880c84"],
+["Veg Sandwich",79,"Snacks","photo-1528735602780-2552fd46c7af"],
+["White Sauce Pasta",149,"Snacks","photo-1473093295043-cdd812d0e601"],
+["Hakka Noodles",119,"Chinese","photo-1585032226651-759b368d7246"],
+["Spring Roll",99,"Chinese","photo-1544025162-d76694265947"],
+["French Fries",89,"Snacks","photo-1573080496219-bb080dd4f877"],
+["Fried Aloo",79,"Street Food","photo-1518013431117-eb1465fa5752"],
+["Masala Aloo",89,"Street Food","photo-1518013431117-eb1465fa5752"],
+["Aloo Tikki",49,"Street Food","photo-1601050690597-df0568f70950"],
+["Aloo Momos",99,"Momos","photo-1563245372-f21724e3856d"],
+["Veg Momos",99,"Momos","photo-1563245372-f21724e3856d"],
+["Fried Veg Momos",119,"Momos","photo-1563245372-f21724e3856d"],
+["Cheese Momos",139,"Momos","photo-1563245372-f21724e3856d"],
+["Paneer Momos",129,"Momos","photo-1563245372-f21724e3856d"],
+["Chicken Momos",129,"Momos","photo-1563245372-f21724e3856d"],
+["Fried Chicken Momos",149,"Momos","photo-1563245372-f21724e3856d"],
+["Chicken Roll",139,"Chicken","photo-1626700051175-6818013e1d4f"],
+["Chicken Fry",179,"Chicken","photo-1603360946369-dc9bb6258143"],
+["Chicken Curry",199,"Chicken","photo-1603894584373-5ac82b2ae398"],
+["Egg Curry",119,"Egg","photo-1603894584373-5ac82b2ae398"],
+["Egg Bhurji",79,"Egg","photo-1525351484163-7529414344d8"],
+["Chole Bhature",119,"Indian","photo-1626132647523-66f5bf380027"],
+["Gulab Jamun",69,"Dessert","photo-1666190092159-3b3c8f7e3e11"],
+["Jalebi",49,"Dessert","photo-1666190092159-3b3c8f7e3e11"],
+["Chocolate Brownie",99,"Dessert","photo-1606313564200-e75d5e30476c"],
+["Vanilla Ice Cream",69,"Dessert","photo-1563805042-7684c019e1cb"],
+["Cold Coffee",99,"Drinks","photo-1461023058943-07fcbe16d735"],
+["Mango Shake",89,"Drinks","photo-1572490122747-3968b75cc699"],
+["Sweet Lassi",69,"Drinks","photo-1572490122747-3968b75cc699"],
+["Tea",15,"Drinks","photo-1544787219-7f47ccb76574"]
 ];
 
-const names=[
-["Margherita Pizza",199,"Pizza"],["Cheese Burger",129,"Burger"],
-["Chicken Biryani",179,"Biryani"],["Veg Thali",149,"Indian"],
-["French Fries",89,"Snacks"],["Chocolate Dessert",119,"Dessert"],
-["Paneer Butter Masala",199,"Indian"],["Masala Dosa",99,"Indian"],
-["Chicken Momos",129,"Snacks"],["Chole Bhature",119,"Indian"],
-["Pav Bhaji",109,"Indian"],["Gulab Jamun",69,"Dessert"],
-["Veg Sandwich",79,"Snacks"],["White Sauce Pasta",149,"Snacks"],
-["Spring Roll",99,"Snacks"],["Samosa",20,"Snacks"],
-["Paneer Tikka",179,"Indian"],["Cold Coffee",99,"Drinks"],
-["Vanilla Ice Cream",69,"Dessert"],["Rajma Chawal",119,"Indian"],
-["Dal Makhani",159,"Indian"],["Chicken Roll",139,"Snacks"],
-["Farmhouse Pizza",249,"Pizza"],["Double Cheese Burger",179,"Burger"],
-["Veg Biryani",149,"Biryani"],["Mango Shake",89,"Drinks"],
-["Chocolate Brownie",99,"Dessert"],["Hakka Noodles",119,"Snacks"],
-["Garlic Bread",89,"Pizza"],["Chicken Fried Rice",159,"Biryani"]
-];
-
-const foods=names.map((x,i)=>({
+const foods=data.map((x,i)=>({
  id:i+1,name:x[0],price:x[1],cat:x[2],
- img:"https://images.unsplash.com/"+photos[i]+"?w=500"
+ img:"https://images.unsplash.com/"+x[3]+"?w=500"
 }));
 
 let cart={};
-let active="All";
+let activeCategory="All";
 
-function categories(){
- const cats=["All",...new Set(foods.map(x=>x.cat))];
+function renderCategories(){
+ const cats=["All",...new Set(foods.map(f=>f.cat))];
  document.getElementById("categories").innerHTML=cats.map(c=>
- `<button class="category ${active===c?'active':''}" onclick="choose('${c}')">${c}</button>`
+ `<button class="category ${activeCategory===c?"active":""}" onclick="selectCategory('${c}')">${c}</button>`
  ).join("");
 }
-
-function choose(c){active=c;categories();render()}
-
-function render(){
+function selectCategory(c){
+ activeCategory=c;
+ renderCategories();
+ renderFoods();
+}
+function renderFoods(){
  const q=document.getElementById("search").value.toLowerCase();
  const list=foods.filter(f=>
- (active==="All"||f.cat===active)&&f.name.toLowerCase().includes(q)
+ (activeCategory==="All"||f.cat===activeCategory)&&
+ f.name.toLowerCase().includes(q)
  );
- document.getElementById("foods").innerHTML=list.length?list.map(f=>`
- <div class="food">
- <img src="${f.img}" alt="${f.name}" loading="lazy" onerror="this.src='https://placehold.co/500x300?text=Food+Hub'">
- <div class="info">
+ document.getElementById("foodGrid").innerHTML=list.length?list.map(f=>`
+ <div class="food-card">
+ <img src="${f.img}" alt="${f.name}" loading="lazy"
+ onerror="this.onerror=null;this.src='https://placehold.co/500x300?text=Food+Hub+Mandla'">
+ <div class="food-info">
  <h3>${f.name}</h3>
  <p>${f.cat} • Fresh & delicious</p>
- <div class="bottom">
+ <div class="food-bottom">
  <span class="price">₹${f.price}</span>
- <button class="add" onclick="add(${f.id})">+ Add</button>
- </div></div></div>`).join(""):"<p>No food found.</p>";
+ <button class="add" onclick="addToCart(${f.id})">+ Add</button>
+ </div></div></div>`).join(""):'<div class="empty">No food found. Try another search.</div>';
 }
-
-function add(id){cart[id]=(cart[id]||0)+1;update()}
-function change(id,n){
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function changeQty(id,n){
  cart[id]=(cart[id]||0)+n;
  if(cart[id]<=0)delete cart[id];
- update();
+ updateCart();
 }
-function update(){
- let count=0,total=0;
- let html="";
- Object.entries(cart).forEach(([id,q])=>{
+function updateCart(){
+ let count=0,total=0,html="";
+ Object.entries(cart).forEach(([id,qty])=>{
   const f=foods.find(x=>x.id===Number(id));
-  count+=q;total+=f.price*q;
-  html+=`<div class="cartitem">
-  <div><b>${f.name}</b><br>₹${f.price} × ${q}</div>
+  count+=qty;total+=f.price*qty;
+  html+=`<div class="cart-item">
+  <div><strong>${f.name}</strong><br>₹${f.price} × ${qty}</div>
   <div class="qty">
-  <button onclick="change(${id},-1)">−</button>${q}
-  <button onclick="change(${id},1)">+</button>
+  <button onclick="changeQty(${id},-1)">−</button>${qty}
+  <button onclick="changeQty(${id},1)">+</button>
   </div></div>`;
  });
  document.getElementById("count").textContent=count;
- document.getElementById("items").innerHTML=html||"Your cart is empty.";
+ document.getElementById("cartItems").innerHTML=html||"Your cart is empty.";
  document.getElementById("total").textContent=total;
 }
 function openCart(){document.getElementById("overlay").classList.add("show")}
@@ -254,9 +246,9 @@ function checkout(){
  if(!Object.keys(cart).length){alert("Please add food to your cart first!");return}
  alert("Thank you! This is a demo website. Real order booking will be added later.");
 }
-categories();
-render();
-update();
+renderCategories();
+renderFoods();
+updateCart();
 </script>
 </body>
 </html>
