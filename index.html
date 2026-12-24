@@ -4,153 +4,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Food Hub Mandla</title>
+<title>Food Hub Mandla | Order Food Online</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#252525;background:#fafafa}
-header{background:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #ddd;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:bold;color:#e94b35}
-.logo span{color:#222}
-.cart-btn{background:#e94b35;color:white;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
-.hero{text-align:center;background:#fff0e9;padding:55px 15px}
-.hero h1{font-size:32px;margin-bottom:12px}
-.hero span{color:#e94b35}
-.hero p{color:#666}
-section{padding:30px 5%}
-h2{margin-bottom:20px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cat{background:#fff0e9;padding:18px 5px;text-align:center;border-radius:12px}
-.cat div{font-size:30px}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.food{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 10px #ddd}
-.food img{width:100%;height:145px;object-fit:cover}
-.info{padding:13px}
-.info p{color:#777;font-size:13px;margin:8px 0}
-.price{font-weight:bold;font-size:18px}
-.add{width:100%;margin-top:12px;padding:11px;background:#e94b35;color:white;border:0;border-radius:7px;font-weight:bold}
-#cart{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 10px #ddd}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid #eee}
-.qty button{padding:5px 10px;background:#fff0e9;border:0;border-radius:5px}
-.total{font-size:21px;font-weight:bold;margin:18px 0}
-.checkout{width:100%;padding:14px;background:#17884d;color:white;border:0;border-radius:8px;font-weight:bold}
-footer{text-align:center;background:#222;color:white;padding:25px;margin-top:30px}
-@media(max-width:500px){
-.menu{grid-template-columns:repeat(2,1fr)}
-.food img{height:120px}
-.info{padding:10px}
-.info h3{font-size:15px}
-.hero h1{font-size:26px}
+:root{--red:#e84932;--dark:#252322;--cream:#fff8f3;--muted:#888}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:#fff}
+button{cursor:pointer;font-family:inherit}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:white;position:sticky;top:0;z-index:20;border-bottom:1px solid #f1eee9}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px;color:var(--red)}
+.logo span{color:#272321}
+.location{font-size:13px;color:#777;margin-top:4px}
+.location b{color:#282321}
+.nav{display:flex;align-items:center;gap:25px}
+.nav a{text-decoration:none;color:#555;font-size:14px;font-weight:600}
+.cart-btn{background:var(--red);color:white;border:0;padding:12px 20px;border-radius:10px;font-weight:700}
+.hero{padding:65px 7%;background:var(--cream);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;min-height:410px}
+.eyebrow{color:var(--red);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:17px}
+.hero h1{font-family:'Playfair Display',serif;font-size:53px;line-height:1.14;max-width:540px}
+.hero h1 span{color:var(--red)}
+.hero p{color:#777;margin:18px 0 25px;font-size:15px;line-height:1.7}
+.search{display:flex;background:white;padding:7px;border-radius:12px;max-width:510px;box-shadow:0 8px 30px #30201012}
+.search input{flex:1;min-width:0;border:0;outline:none;padding:12px;font-size:14px}
+.search button{background:var(--red);color:white;border:0;padding:13px 20px;border-radius:9px;font-weight:700}
+.hero-img{height:320px;width:100%;object-fit:cover;border-radius:25px;box-shadow:0 15px 35px #0002}
+.section{padding:45px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.section h2{font-family:'Playfair Display',serif;font-size:29px}
+.sub{font-size:13px;color:#999;margin-top:6px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+.cat{background:#fff8f3;border:1px solid #f5eee8;border-radius:15px;text-align:center;padding:20px 5px;transition:.2s}
+.cat:hover{transform:translateY(-5px);border-color:#efad9e}
+.cat .emoji{font-size:34px;margin-bottom:9px}
+.cat b{font-size:13px}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.food-card{border:1px solid #eeeae5;border-radius:17px;overflow:hidden;background:white;transition:.2s}
+.food-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0000000c}
+.food-card img{width:100%;height:190px;object-fit:cover}
+.food-info{padding:16px}
+.food-title{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.food-title h3{font-size:16px}
+.price{font-weight:800;color:var(--red);white-space:nowrap}
+.food-info p{font-size:12px;color:#999;margin:9px 0 15px}
+.food-bottom{display:flex;justify-content:space-between;align-items:center}
+.rating{font-size:12px;color:#39824c;font-weight:700}
+.add{background:#fff1ed;color:var(--red);border:1px solid #ffd9d0;padding:9px 15px;border-radius:8px;font-weight:800;font-size:12px}
+.add:hover{background:var(--red);color:white}
+.offer{margin:10px 7% 35px;background:#282321;color:white;border-radius:18px;padding:28px 35px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.offer h2{font-family:'Playfair Display',serif;font-size:26px}
+.offer p{font-size:13px;color:#ddd;margin-top:8px}
+.offer span{font-size:42px}
+#cart-section{background:#fff8f3}
+#cart{background:white;padding:20px;border-radius:15px;border:1px solid #eee}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #eee}
+.qty button{border:1px solid #eee;background:white;padding:5px 11px;border-radius:6px}
+.total{font-size:21px;font-weight:800;margin:20px 0}
+.checkout{background:var(--red);color:white;border:0;padding:15px;width:100%;border-radius:10px;font-weight:800}
+footer{background:#211f1e;color:white;padding:40px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#aaa;font-size:13px;margin-top:10px}
+#count{background:white;color:var(--red);border-radius:20px;padding:2px 7px}
+@media(max-width:700px){
+header{height:68px;padding:0 4%}
+.logo{font-size:20px}
+.location{font-size:10px}
+.nav{gap:10px}
+.nav a{display:none}
+.cart-btn{padding:11px 13px;font-size:12px}
+.hero{grid-template-columns:1fr;padding:38px 5%;gap:20px}
+.hero h1{font-size:39px}
+.hero-img{height:210px}
+.section{padding:35px 5%}
+.section h2{font-size:24px}
+.categories{grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{padding:15px 4px}
+.cat .emoji{font-size:29px}
+.cat b{font-size:11px}
+.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food-card img{height:125px}
+.food-info{padding:11px}
+.food-title h3{font-size:13px}
+.price{font-size:13px}
+.food-info p{font-size:11px}
+.add{padding:8px 10px}
+.offer{margin:5px 5% 25px;padding:22px}
+.offer h2{font-size:20px}
+.offer span{font-size:32px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">Food Hub <span>Mandla</span></div>
-<button class="cart-btn" onclick="document.getElementById('cart-section').scrollIntoView()">🛒 Cart (<span id="count">0</span>)</button>
+<div>
+<div class="logo">Food Hub <span>Mandla.</span></div>
+<div class="location">📍 Delivering in <b>Mandla, MP</b></div>
+</div>
+<nav class="nav">
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#menu">Explore Food</a>
+<button class="cart-btn" onclick="document.getElementById('cart-section').scrollIntoView()">🛒 Cart <span id="count">0</span></button>
+</nav>
 </header>
 
-<div class="hero">
-<h1>Hungry? <span>Order Now!</span></h1>
-<p>Mandla ka apna food delivery platform ❤️</p>
+<section class="hero" id="home">
+<div>
+<div class="eyebrow">Mandla's food destination</div>
+<h1>Good food.<br>Good mood.<br><span>Delivered.</span></h1>
+<p>Your favourite meals, delicious flavours and happy moments. All in one place.</p>
+<div class="search">
+<input id="search" placeholder="Search pizza, burger, biryani...">
+<button onclick="searchFood()">Search</button>
 </div>
+</div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000" alt="Delicious food">
+</section>
 
-<section>
-<h2>Food Categories</h2>
+<section class="section" id="categories">
+<div class="section-head">
+<div><h2>Explore Categories</h2><p class="sub">What are you craving today?</p></div>
+</div>
 <div class="categories">
-<div class="cat"><div>🍕</div>Pizza</div>
-<div class="cat"><div>🍔</div>Burger</div>
-<div class="cat"><div>🍗</div>Chicken</div>
-<div class="cat"><div>🍛</div>Thali</div>
+<div class="cat"><div class="emoji">🍕</div><b>Pizza</b></div>
+<div class="cat"><div class="emoji">🍔</div><b>Burgers</b></div>
+<div class="cat"><div class="emoji">🍗</div><b>Chicken</b></div>
+<div class="cat"><div class="emoji">🍛</div><b>Thali</b></div>
+<div class="cat"><div class="emoji">🍜</div><b>Noodles</b></div>
+<div class="cat"><div class="emoji">🍰</div><b>Desserts</b></div>
 </div>
 </section>
 
-<section>
-<h2>Popular Food Menu</h2>
-<div class="menu" id="menu"></div>
+<section class="section" id="menu">
+<div class="section-head">
+<div><h2>Popular Dishes</h2><p class="sub">Made to satisfy your cravings ❤️</p></div>
+</div>
+<div class="food-grid" id="food-grid"></div>
 </section>
 
-<section id="cart-section">
-<h2>🛒 Your Cart</h2>
-<div id="cart">
-<p>Your cart is empty.</p>
+<div class="offer">
+<div><h2>Good food is always a good idea!</h2><p>Discover your new favourite dish at Food Hub Mandla.</p></div>
+<span>🍽️</span>
 </div>
+
+<section class="section" id="cart-section">
+<h2>Your Shopping Cart 🛒</h2>
+<p class="sub" style="margin-bottom:20px">Your delicious choices in one place.</p>
+<div id="cart"><p>Your cart is empty. Add something delicious!</p></div>
 </section>
 
 <footer>
-<h3>Food Hub Mandla</h3>
-<p>Made with ❤️ for Mandla</p>
-<p>Demo Website | © 2026</p>
+<div><div class="logo">Food Hub Mandla.</div><p>Mandla ka apna food destination ❤️</p></div>
+<div><b>Explore</b><p>Home · Categories · Food Menu</p><p>Demo website · Sample prices</p></div>
 </footer>
 
 <script>
 const foods=[
-{name:"Margherita Pizza",price:199,emoji:"🍕",image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600"},
-{name:"Cheese Burger",price:129,emoji:"🍔",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"},
-{name:"Chicken Biryani",price:179,emoji:"🍗",image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600"},
-{name:"Veg Thali",price:149,emoji:"🍛",image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"},
-{name:"French Fries",price:89,emoji:"🍟",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600"},
-{name:"Sandwich",price:99,emoji:"🥪",image:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600"}
+{name:"Margherita Pizza",price:199,emoji:"🍕",image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600",desc:"Classic cheesy pizza"},
+{name:"Cheese Burger",price:129,emoji:"🍔",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",desc:"Juicy and cheesy burger"},
+{name:"Chicken Biryani",price:179,emoji:"🍗",image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600",desc:"Aromatic rice and spices"},
+{name:"Veg Thali",price:149,emoji:"🍛",image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600",desc:"A complete Indian meal"},
+{name:"French Fries",price:89,emoji:"🍟",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",desc:"Crispy golden fries"},
+{name:"Chocolate Dessert",price:119,emoji:"🍰",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",desc:"Sweet chocolate delight"}
 ];
-
 let cart={};
-
-function showMenu(){
-document.getElementById("menu").innerHTML=foods.map((f,i)=>`
-<div class="food">
+function renderMenu(list=foods){
+document.getElementById("food-grid").innerHTML=list.map(f=>{
+let i=foods.indexOf(f);
+return `<div class="food-card">
 <img src="${f.image}" alt="${f.name}">
-<div class="info">
-<h3>${f.emoji} ${f.name}</h3>
-<p>Fresh and delicious food</p>
-<div class="price">₹${f.price}</div>
-<button class="add" onclick="addToCart(${i})">ADD TO CART +</button>
-</div>
-</div>`).join("");
+<div class="food-info">
+<div class="food-title"><h3>${f.emoji} ${f.name}</h3><span class="price">₹${f.price}</span></div>
+<p>${f.desc}</p>
+<div class="food-bottom"><span class="rating">★ 4.5 Demo</span><button class="add" onclick="add(${i})">+ ADD</button></div>
+</div></div>`;
+}).join("");
 }
-
-function addToCart(i){
-cart[i]=(cart[i]||0)+1;
-showCart();
+function searchFood(){
+let q=document.getElementById("search").value.toLowerCase().trim();
+renderMenu(foods.filter(f=>f.name.toLowerCase().includes(q)));
+document.getElementById("menu").scrollIntoView();
 }
-
-function changeQty(i,amount){
-cart[i]+=amount;
-if(cart[i]<=0)delete cart[i];
-showCart();
-}
-
-function showCart(){
+function add(i){cart[i]=(cart[i]||0)+1;renderCart()}
+function change(i,n){cart[i]+=n;if(cart[i]<=0)delete cart[i];renderCart()}
+function renderCart(){
 let keys=Object.keys(cart);
-let count=keys.reduce((sum,i)=>sum+cart[i],0);
+let count=keys.reduce((s,i)=>s+cart[i],0);
 document.getElementById("count").innerText=count;
-let total=keys.reduce((sum,i)=>sum+foods[i].price*cart[i],0);
-
-if(!keys.length){
-document.getElementById("cart").innerHTML="<p>Your cart is empty.</p>";
-return;
+let total=keys.reduce((s,i)=>s+foods[i].price*cart[i],0);
+if(!keys.length){document.getElementById("cart").innerHTML="<p>Your cart is empty. Add something delicious!</p>";return}
+document.getElementById("cart").innerHTML=
+keys.map(i=>`<div class="cart-item"><div><b>${foods[i].name}</b><br><small>₹${foods[i].price} each</small></div><div class="qty"><button onclick="change(${i},-1)">−</button> ${cart[i]} <button onclick="change(${i},1)">+</button></div><b>₹${foods[i].price*cart[i]}</b></div>`).join("")+
+`<div class="total">Total: ₹${total}</div><button class="checkout" onclick="alert('Demo checkout only! Real orders will be enabled later.')">Proceed to Demo Checkout →</button>`;
 }
-
-document.getElementById("cart").innerHTML=`
-${keys.map(i=>`
-<div class="cart-item">
-<div><b>${foods[i].name}</b><br>₹${foods[i].price*cart[i]}</div>
-<div class="qty">
-<button onclick="changeQty(${i},-1)">−</button>
-${cart[i]}
-<button onclick="changeQty(${i},1)">+</button>
-</div>
-</div>`).join("")}
-<div class="total">Total: ₹${total}</div>
-<button class="checkout" onclick="checkout()">Demo Checkout</button>`;
-}
-
-function checkout(){
-alert("This is a demo checkout. Real ordering will be added later!");
-}
-
-showMenu();
-showCart();
+renderMenu();
+renderCart();
 </script>
-
 </body>
 </html>
+
