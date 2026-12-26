@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Hub Mandla - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{background:#171717;color:white;padding:20px}
+header h2{margin:0;color:#ff9d24}
+header p{margin:6px 0 0;color:#ccc;font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;background:#222;padding:10px}
+nav button{background:#333;color:white;border:0;padding:11px 14px;border-radius:7px;white-space:nowrap}
+nav button.active{background:#ff941e;color:#171717;font-weight:bold}
+main{padding:15px;max-width:1100px;margin:auto}
+h3{margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card,.panel{background:white;border-radius:12px;padding:16px;box-shadow:0 2px 9px #0000000d;margin-bottom:13px}
+.card small{color:#777}
+.card strong{display:block;font-size:25px;margin-top:8px}
+.orange{color:#f28a16}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:7px;font-size:15px}
+button{cursor:pointer}
+.action{background:#f28a16;color:white;border:0;border-radius:7px;padding:11px 14px;font-weight:bold}
+.secondary{background:#222;color:white;border:0;border-radius:7px;padding:10px}
+.item{border-bottom:1px solid #eee;padding:12px 0}
+.item:last-child{border:0}
+.item b{display:block;margin-bottom:5px}
+.muted{color:#777;font-size:13px}
+.tag{display:inline-block;background:#fff0db;color:#a85d00;padding:5px 8px;border-radius:5px;font-size:12px}
+.section{display:none}
+.section.show{display:block}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.empty{color:#888;padding:20px;text-align:center}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🍔 FOOD HUB MANDLA</h2>
+<p>Admin Control Panel | Tera Apna Business</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Dashboard</button>
+<button onclick="show('orders',this)">Orders</button>
+<button onclick="show('restaurants',this)">Restaurants</button>
+<button onclick="show('delivery',this)">Delivery</button>
+<button onclick="show('prices',this)">Food Prices</button>
+<button onclick="show('settlement',this)">Settlement</button>
+</nav>
+
+<main>
+
+<section id="home" class="section show">
+<h3>Business Overview</h3>
+<div class="cards">
+<div class="card"><small>Total Orders</small><strong id="totalOrders">0</strong></div>
+<div class="card"><small>Restaurants</small><strong id="totalRestaurants">0</strong></div>
+<div class="card"><small>Delivery Partners</small><strong id="totalDelivery">0</strong></div>
+<div class="card"><small>Food Hub Margin*</small><strong class="orange" id="margin">₹0</strong></div>
+</div>
+<p class="muted">*Demo calculation. Actual margin depends on completed orders and expenses.</p>
+<div class="panel">
+<h3>Business kaise chalega?</h3>
+<p>1. Customer Food Hub par order karega.</p>
+<p>2. Tu restaurant ko order bhejega.</p>
+<p>3. Restaurant food ready karega.</p>
+<p>4. Tu delivery partner assign karega.</p>
+<p>5. Delivery complete hone par hisaab update hoga.</p>
+</div>
+</section>
+
+<section id="orders" class="section">
+<h3>Customer Orders</h3>
+<div class="panel">
+<h4>Demo Order Add Karo</h4>
+<input id="customer" placeholder="Customer ka naam">
+<input id="food" placeholder="Food item">
+<input id="amount" type="number" placeholder="Customer selling price ₹">
+<input id="base" type="number" placeholder="Restaurant price ₹">
+<button class="action" onclick="addOrder()">Add Demo Order</button>
+<p class="muted">Ye abhi sirf dashboard ka test order hai.</p>
+</div>
+<div id="orderList"></div>
+</section>
+
+<section id="restaurants" class="section">
+<h3>Restaurant Management</h3>
+<div class="panel">
+<h4>Naya Restaurant Add Karo</h4>
+<input id="restaurantName" placeholder="Restaurant ka naam">
+<input id="restaurantPhone" placeholder="Mobile number">
+<button class="action" onclick="addRestaurant()">Add Restaurant</button>
+</div>
+<div id="restaurantList"></div>
+</section>
+
+<section id="delivery" class="section">
+<h3>Delivery Partner Management</h3>
+<div class="panel">
+<h4>Naya Delivery Partner</h4>
+<input id="deliveryName" placeholder="Delivery boy ka naam">
+<input id="deliveryPhone" placeholder="Mobile number">
+<button class="action" onclick="addDelivery()">Add Partner</button>
+</div>
+<div id="deliveryList"></div>
+</section>
+
+<section id="prices" class="section">
+<h3>Food Price Control</h3>
+<div class="panel">
+<p>Customer ko dikhne wali price Food Hub ke control mein rahegi.</p>
+<input id="priceFood" placeholder="Food item ka naam">
+<input id="restaurantPrice" type="number" placeholder="Restaurant price ₹">
+<input id="sellingPrice" type="number" placeholder="Customer price ₹">
+<button class="action" onclick="addPrice()">Save Food Price</button>
+</div>
+<div id="priceList"></div>
+</section>
+
+<section id="settlement" class="section">
+<h3>Daily Restaurant Settlement</h3>
+<div class="panel">
+<p>Restaurant ko dene wala total base-price amount:</p>
+<strong id="restaurantDue" class="orange">₹0</strong>
+<hr>
+<p>Food Hub ka gross margin:</p>
+<strong id="dailyMargin">₹0</strong>
+<p class="muted">Demo calculation: delivery expenses, discounts, refunds aur payment charges ismein shamil nahi hain.</p>
+</div>
+<div id="settlementList"></div>
+</section>
+
+</main>
+
+<script>
+let orders=JSON.parse(localStorage.getItem("fh_orders")||"[]");
+let restaurants=JSON.parse(localStorage.getItem("fh_restaurants")||"[]");
+let delivery=JSON.parse(localStorage.getItem("fh_delivery")||"[]");
+let prices=JSON.parse(localStorage.getItem("fh_prices")||"[]");
+
+function save(){
+localStorage.setItem("fh_orders",JSON.stringify(orders));
+localStorage.setItem("fh_restaurants",JSON.stringify(restaurants));
+localStorage.setItem("fh_delivery",JSON.stringify(delivery));
+localStorage.setItem("fh_prices",JSON.stringify(prices));
+render();
+}
+
+function show(id,btn){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));
+document.getElementById(id).classList.add("show");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+
+function addOrder(){
+let c=document.getElementById("customer").value.trim();
+let f=document.getElementById("food").value.trim();
+let a=Number(document.getElementById("amount").value);
+let b=Number(document.getElementById("base").value);
+if(!c||!f||a<=0||b<=0){alert("Saari details sahi bharo");return}
+orders.unshift({id:Date.now(),customer:c,food:f,amount:a,base:b,status:"New",partner:""});
+["customer","food","amount","base"].forEach(id=>document.getElementById(id).value="");
+save();
+}
+
+function addRestaurant(){
+let n=document.getElementById("restaurantName").value.trim();
+let p=document.getElementById("restaurantPhone").value.trim();
+if(!n){alert("Restaurant ka naam bharo");return}
+restaurants.push({name:n,phone:p});
+document.getElementById("restaurantName").value="";
+document.getElementById("restaurantPhone").value="";
+save();
+}
+
+function addDelivery(){
+let n=document.getElementById("deliveryName").value.trim();
+let p=document.getElementById("deliveryPhone").value.trim();
+if(!n){alert("Naam bharo");return}
+delivery.push({name:n,phone:p});
+document.getElementById("deliveryName").value="";
+document.getElementById("deliveryPhone").value="";
+save();
+}
+
+function addPrice(){
+let f=document.getElementById("priceFood").value.trim();
+let b=Number(document.getElementById("restaurantPrice").value);
+let s=Number(document.getElementById("sellingPrice").value);
+if(!f||b<=0||s<=0){alert("Details sahi bharo");return}
+if(s<b){if(!confirm("Selling price restaurant price se kam hai. Save karna hai?"))return}
+prices.push({food:f,base:b,selling:s});
+["priceFood","restaurantPrice","sellingPrice"].forEach(id=>document.getElementById(id).value="");
+save();
+}
+
+function assign(id,value){
+let o=orders.find(x=>x.id===id);
+if(!o)return;
+o.partner=value;
+if(value)o.status="Assigned";
+save();
+}
+
+function statusChange(id,value){
+let o=orders.find(x=>x.id===id);
+if(!o)return;
+o.status=value;
+save();
+}
+
+function render(){
+document.getElementById("totalOrders").textContent=orders.length;
+document.getElementById("totalRestaurants").textContent=restaurants.length;
+document.getElementById("totalDelivery").textContent=delivery.length;
+
+let due=orders.filter(o=>o.status==="Delivered").reduce((s,o)=>s+o.base,0);
+let margin=orders.filter(o=>o.status==="Delivered").reduce((s,o)=>s+o.amount-o.base,0);
+document.getElementById("margin").textContent="₹"+margin;
+document.getElementById("restaurantDue").textContent="₹"+due;
+document.getElementById("dailyMargin").textContent="₹"+margin;
+
+document.getElementById("orderList").innerHTML=orders.length?orders.map(o=>`
+<div class="panel">
+<div class="row"><b>Order #${o.id.toString().slice(-5)}</b><span class="tag">${o.status}</span></div>
+<p><b>${esc(o.food)}</b> — ${esc(o.customer)}</p>
+<p class="muted">Customer price ₹${o.amount} | Restaurant price ₹${o.base}</p>
+<label>Delivery Partner</label>
+<select onchange="assign(${o.id},this.value)">
+<option value="">Partner select karo</option>
+${delivery.map(d=>`<option value="${esc(d.name)}" ${o.partner===d.name?"selected":""}>${esc(d.name)}</option>`).join("")}
+</select>
+<label>Order Status</label>
+<select onchange="statusChange(${o.id},this.value)">
+${["New","Assigned","Preparing","Ready","Picked Up","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+</select>
+</div>`).join(""):'<div class="empty">Abhi koi order nahi hai.</div>';
+
+document.getElementById("restaurantList").innerHTML=restaurants.length?restaurants.map(r=>`
+<div class="panel"><b>${esc(r.name)}</b><p class="muted">${esc(r.phone)}</p></div>`).join(""):'<div class="empty">Abhi restaurant add nahi hua.</div>';
+
+document.getElementById("deliveryList").innerHTML=delivery.length?delivery.map(d=>`
+<div class="panel"><b>${esc(d.name)}</b><p class="muted">${esc(d.phone)}</p></div>`).join(""):'<div class="empty">Abhi delivery partner add nahi hua.</div>';
+
+document.getElementById("priceList").innerHTML=prices.length?prices.map(p=>`
+<div class="panel"><b>${esc(p.food)}</b><p>Restaurant: ₹${p.base} | Customer: ₹${p.selling}</p><span class="tag">Gross margin ₹${p.selling-p.base}</span></div>`).join(""):'<div class="empty">Abhi food price add nahi hui.</div>';
+
+document.getElementById("settlementList").innerHTML=orders.filter(o=>o.status==="Delivered").map(o=>`
+<div class="item"><b>${esc(o.food)}</b><span class="muted">Restaurant payment: ₹${o.base} | Gross margin: ₹${o.amount-o.base}</span></div>`).join("")||'<div class="empty">Abhi koi delivered order nahi.</div>';
+}
+
+function esc(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+render();
+</script>
+</body>
+</html>
