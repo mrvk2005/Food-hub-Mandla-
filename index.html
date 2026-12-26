@@ -1,70 +1,79 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171717">
-<title>Food Hub Mandla | Order Food Online</title>
+<title>Food Hub Mandla</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--orange:#ff701f;--dark:#171717;--cream:#fffaf5}
-body{font-family:Arial,sans-serif;background:var(--cream);color:#222}
-button{cursor:pointer;font-family:inherit}
-header{background:var(--dark);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;gap:12px}
-.logo{font-size:22px;font-weight:900}.logo span{color:var(--orange)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fffaf5;color:#222}
+button{cursor:pointer}
+header{background:#171717;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:900}.logo span{color:#ff701f}
 .location{font-size:12px;color:#ddd;margin-top:5px}
-.cartbtn{background:var(--orange);color:white;border:0;border-radius:10px;padding:13px 17px;font-weight:bold}
-.hero{padding:65px 6%;color:white;background:linear-gradient(90deg,#111e,#1118),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400') center/cover}
+.cartbtn{background:#ff701f;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold}
+.hero{padding:55px 6%;color:white;background:linear-gradient(90deg,#111e,#1118),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400') center/cover}
 .hero h1{font-size:clamp(34px,6vw,58px);max-width:650px;line-height:1.12}
 .hero h1 span{color:#ff873c}
-.hero p{margin:17px 0;font-size:16px}
-.search{display:flex;max-width:520px;margin-top:24px}
-.search input{flex:1;min-width:0;padding:16px;border:0;border-radius:9px 0 0 9px;font-size:15px;outline:none}
-.search button{background:var(--orange);color:white;border:0;padding:0 22px;border-radius:0 9px 9px 0;font-weight:bold}
-section{padding:30px 5%}
-.section-title{font-size:27px;margin-bottom:18px}
-.categories{display:flex;gap:10px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}
-.categories::-webkit-scrollbar{display:none}
-.category{flex:0 0 auto;padding:11px 18px;font-size:16px;font-weight:600;border:1.5px solid var(--orange);border-radius:30px;background:white;color:#222;white-space:nowrap}
-.category.active{background:var(--orange);color:white}
-.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.food-card{background:white;border:1px solid #eee;border-radius:14px;overflow:hidden;box-shadow:0 4px 15px #0000000b}
-.food-card img{width:100%;height:155px;object-fit:cover;background:#eee;display:block}
-.food-info{padding:13px}
-.food-info h3{font-size:16px;margin-bottom:7px}
-.food-info p{font-size:12px;color:#777;min-height:28px}
+.hero p{margin:15px 0}
+.search{display:flex;max-width:520px;margin-top:22px}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px 0 0 8px}
+.search button{background:#ff701f;color:white;border:0;padding:0 20px;border-radius:0 8px 8px 0}
+section{padding:28px 5%}
+.section-title{font-size:25px;margin-bottom:17px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:5px 0 12px}
+.category{flex:0 0 auto;padding:11px 18px;border:1.5px solid #ff701f;border-radius:30px;background:white;font-size:15px;font-weight:bold}
+.category.active{background:#ff701f;color:white}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:17px}
+.food-card{background:white;border:1px solid #eee;border-radius:13px;overflow:hidden;box-shadow:0 4px 14px #0000000b}
+.food-card img{width:100%;height:145px;object-fit:cover;background:#eee}
+.food-info{padding:12px}
+.food-info h3{font-size:15px;margin-bottom:7px}
+.food-info p{font-size:12px;color:#777}
 .food-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.price{font-size:18px;font-weight:bold}
-.add{background:var(--orange);color:white;border:0;border-radius:7px;padding:9px 14px;font-weight:bold}
-.empty{grid-column:1/-1;text-align:center;padding:30px;color:#777}
-footer{background:var(--dark);color:white;text-align:center;padding:30px 15px;margin-top:30px}
-footer span{color:var(--orange)}
-.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20;justify-content:flex-end}
+.price{font-size:17px;font-weight:bold}
+.add{background:#ff701f;color:white;border:0;border-radius:7px;padding:9px 13px;font-weight:bold}
+.empty{text-align:center;padding:25px;grid-column:1/-1}
+footer{background:#171717;color:white;text-align:center;padding:28px}
+footer span{color:#ff701f}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;justify-content:flex-end}
 .overlay.show{display:flex}
-.cart-panel{background:white;width:min(420px,100%);height:100%;padding:22px;overflow-y:auto}
-.cart-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.close{border:0;border-radius:50%;padding:10px;background:#eee}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eee}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{border:0;background:#eee;border-radius:5px;padding:7px 11px}
-.total{font-size:22px;font-weight:bold;margin:25px 0}
-.checkout{width:100%;padding:15px;background:var(--orange);color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold}
-.note{font-size:12px;color:#777;margin-top:12px}
+.panel{background:white;width:min(450px,100%);height:100%;padding:20px;overflow:auto}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;padding:9px;border-radius:50%;background:#eee}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{border:0;background:#eee;padding:7px 11px;border-radius:5px}
+.total{font-size:21px;font-weight:bold;margin:20px 0}
+.checkout{width:100%;background:#ff701f;color:white;border:0;padding:14px;border-radius:9px;font-size:16px;font-weight:bold}
+.note{font-size:12px;color:#777;margin-top:10px}
+#checkoutForm{display:none;margin-top:22px;border-top:1px solid #eee;padding-top:20px}
+#checkoutForm h3{margin-bottom:15px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+.field input,.field textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font:inherit}
+.field textarea{height:85px;resize:vertical}
+.submit{width:100%;background:#171717;color:white;border:0;border-radius:9px;padding:15px;font-size:16px;font-weight:bold}
+.confirm{display:none;background:#f0fff2;border:1px solid #a7dfad;padding:18px;border-radius:10px;margin-top:15px;line-height:1.6}
 @media(max-width:500px){
-header{padding:13px 4%}.logo{font-size:18px}.cartbtn{padding:12px;font-size:13px}
-.hero{padding:48px 5%}section{padding:25px 5%}
-.section-title{font-size:24px}.categories{gap:9px}
-.category{padding:10px 16px;font-size:15px}
-.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.food-card img{height:120px}.food-info{padding:10px}
-.food-info h3{font-size:14px}.food-info p{font-size:11px}
-.price{font-size:15px}.add{padding:8px 11px;font-size:12px}
+ header{padding:13px 4%}.logo{font-size:18px}
+ .cartbtn{padding:11px;font-size:13px}
+ .hero{padding:45px 5%}
+ section{padding:24px 5%}
+ .food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .food-card img{height:115px}
+ .food-info{padding:9px}
+ .food-info h3{font-size:14px}
+ .price{font-size:15px}
+ .add{padding:8px 10px;font-size:12px}
+ .category{padding:10px 15px;font-size:14px}
 }
 </style>
 </head>
 <body>
-
 <header>
  <div>
   <div class="logo">FOOD HUB <span>MANDLA</span></div>
@@ -93,15 +102,33 @@ header{padding:13px 4%}.logo{font-size:18px}.cartbtn{padding:12px;font-size:13px
 </section>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
- <div class="cart-panel">
-  <div class="cart-heading">
+ <div class="panel">
+  <div class="heading">
    <h2>Your Cart 🛒</h2>
    <button class="close" onclick="closeCart()">✕</button>
   </div>
   <div id="cartItems"></div>
   <div class="total">Total: ₹<span id="total">0</span></div>
-  <button class="checkout" onclick="checkout()">Proceed to Checkout</button>
-  <p class="note">Demo checkout only. Real orders and payments are not active yet.</p>
+  <button class="checkout" onclick="showCheckout()">Continue to Checkout</button>
+
+  <form id="checkoutForm" onsubmit="placeOrder(event)">
+   <h3>Delivery Details 📍</h3>
+   <div class="field">
+    <label for="customerName">Your Name</label>
+    <input id="customerName" type="text" placeholder="Enter your full name" required>
+   </div>
+   <div class="field">
+    <label for="customerPhone">Mobile Number</label>
+    <input id="customerPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 digit mobile number" required>
+   </div>
+   <div class="field">
+    <label for="customerAddress">Delivery Address</label>
+    <textarea id="customerAddress" placeholder="House number, street, area, Mandla" required></textarea>
+   </div>
+   <button class="submit" type="submit">Place Demo Order</button>
+   <p class="note">Demo only. This form does not send your details or order to a restaurant.</p>
+  </form>
+  <div class="confirm" id="confirmation"></div>
  </div>
 </div>
 
@@ -185,9 +212,7 @@ const foods=data.map((x,i)=>({
  id:i+1,name:x[0],price:x[1],cat:x[2],
  img:"https://images.unsplash.com/"+x[3]+"?w=500"
 }));
-
-let cart={};
-let activeCategory="All";
+let cart={},activeCategory="All";
 
 function renderCategories(){
  const cats=["All",...new Set(foods.map(f=>f.cat))];
@@ -196,27 +221,17 @@ function renderCategories(){
  ).join("");
 }
 function selectCategory(c){
- activeCategory=c;
- renderCategories();
- renderFoods();
+ activeCategory=c;renderCategories();renderFoods();
 }
 function renderFoods(){
  const q=document.getElementById("search").value.toLowerCase();
- const list=foods.filter(f=>
- (activeCategory==="All"||f.cat===activeCategory)&&
- f.name.toLowerCase().includes(q)
- );
+ const list=foods.filter(f=>(activeCategory==="All"||f.cat===activeCategory)&&f.name.toLowerCase().includes(q));
  document.getElementById("foodGrid").innerHTML=list.length?list.map(f=>`
  <div class="food-card">
- <img src="${f.img}" alt="${f.name}" loading="lazy"
- onerror="this.onerror=null;this.src='https://placehold.co/500x300?text=Food+Hub+Mandla'">
- <div class="food-info">
- <h3>${f.name}</h3>
- <p>${f.cat} • Fresh & delicious</p>
- <div class="food-bottom">
- <span class="price">₹${f.price}</span>
- <button class="add" onclick="addToCart(${f.id})">+ Add</button>
- </div></div></div>`).join(""):'<div class="empty">No food found. Try another search.</div>';
+ <img src="${f.img}" alt="${f.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/500x300?text=Food+Hub+Mandla'">
+ <div class="food-info"><h3>${f.name}</h3><p>${f.cat} • Fresh & delicious</p>
+ <div class="food-bottom"><span class="price">₹${f.price}</span>
+ <button class="add" onclick="addToCart(${f.id})">+ Add</button></div></div></div>`).join(""):'<div class="empty">No food found.</div>';
 }
 function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
 function changeQty(id,n){
@@ -229,26 +244,48 @@ function updateCart(){
  Object.entries(cart).forEach(([id,qty])=>{
   const f=foods.find(x=>x.id===Number(id));
   count+=qty;total+=f.price*qty;
-  html+=`<div class="cart-item">
-  <div><strong>${f.name}</strong><br>₹${f.price} × ${qty}</div>
-  <div class="qty">
-  <button onclick="changeQty(${id},-1)">−</button>${qty}
-  <button onclick="changeQty(${id},1)">+</button>
-  </div></div>`;
+  html+=`<div class="cart-item"><div><strong>${f.name}</strong><br>₹${f.price} × ${qty}</div>
+  <div class="qty"><button onclick="changeQty(${id},-1)">−</button>${qty}<button onclick="changeQty(${id},1)">+</button></div></div>`;
  });
  document.getElementById("count").textContent=count;
  document.getElementById("cartItems").innerHTML=html||"Your cart is empty.";
  document.getElementById("total").textContent=total;
 }
-function openCart(){document.getElementById("overlay").classList.add("show")}
-function closeCart(){document.getElementById("overlay").classList.remove("show")}
-function checkout(){
- if(!Object.keys(cart).length){alert("Please add food to your cart first!");return}
- alert("Thank you! This is a demo website. Real order booking will be added later.");
+function openCart(){
+ document.getElementById("overlay").classList.add("show");
+ document.getElementById("checkoutForm").style.display="none";
+ document.getElementById("confirmation").style.display="none";
 }
-renderCategories();
-renderFoods();
-updateCart();
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+function showCheckout(){
+ if(!Object.keys(cart).length){alert("Please add food to your cart first!");return}
+ document.getElementById("checkoutForm").style.display="block";
+ document.getElementById("checkoutForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function placeOrder(event){
+ event.preventDefault();
+ if(!Object.keys(cart).length){alert("Your cart is empty!");return}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!address)return;
+ let total=0;
+ Object.entries(cart).forEach(([id,qty])=>{
+  total+=foods.find(f=>f.id===Number(id)).price*qty;
+ });
+ document.getElementById("confirmation").innerHTML=
+ `<strong>Demo order details received on this screen!</strong><br>
+ Name: ${escapeText(name)}<br>
+ Mobile: ${escapeText(phone)}<br>
+ Address: ${escapeText(address)}<br>
+ Total: ₹${total}<br><br>
+ <strong>Note:</strong> This is only a demo. No order has been sent to Food Hub Mandla.`;
+ document.getElementById("confirmation").style.display="block";
+}
+function escapeText(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+renderCategories();renderFoods();updateCart();
 </script>
 </body>
 </html>
