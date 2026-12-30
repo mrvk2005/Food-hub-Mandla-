@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -77,6 +76,13 @@ hr{border:0;border-top:1px solid #eee}
 <section id="orders" class="section">
 <h3>Customer Orders</h3>
 <div class="panel">
+  <div class="row">
+    <b>Website se aaye orders</b>
+    <button class="action" onclick="loadServerOrders()">Refresh Orders</button>
+  </div>
+  <p id="serverOrderMessage" class="muted">Orders load ho rahe hain...</p>
+</div>
+<div class="panel">
 <h4>Demo Order Add Karo</h4>
 <input id="customer" placeholder="Customer ka naam">
 <input id="food" placeholder="Food item">
@@ -141,6 +147,9 @@ let orders=JSON.parse(localStorage.getItem("fh_orders")||"[]");
 let restaurants=JSON.parse(localStorage.getItem("fh_restaurants")||"[]");
 let delivery=JSON.parse(localStorage.getItem("fh_delivery")||"[]");
 let prices=JSON.parse(localStorage.getItem("fh_prices")||"[]");
+let serverOrders=[];
+
+const API_URL="https://food-hub-mandla-api-vk.onrender.com";
 
 restaurants.forEach(x=>{if(x.active===undefined)x.active=true});
 delivery.forEach(x=>{if(x.active===undefined)x.active=true});
@@ -344,10 +353,19 @@ prices.map((p,i)=>`
 </div>
 </div>`).join(""):'<div class="empty">Koi food price nahi hai.</div>';
 
-document.getElementById("orderList").innerHTML=orders.length?
-orders.map(o=>`
+document.getElementById("orderList").innerHTML=displayOrders.length?
+displayOrders.map(o=>o.source==="website"?`
 <div class="panel">
-<div class="row"><b>Order #${String(o.id).slice(-5)}</b><span class="tag">${esc(o.status)}</span></div>
+<div class="row"><b>Website Order #${esc(o.id)}</b><span class="tag">${esc(o.status)}</span></div>
+<p><b>${esc(o.food)}</b></p>
+<p>Customer: <b>${esc(o.customer)}</b></p>
+<p>Phone: ${esc(o.phone)}</p>
+<p>Address: ${esc(o.address)}</p>
+<p class="muted">Customer total: ₹${Number(o.amount)||0}</p>
+<p class="muted">Restaurant price / margin abhi admin mein set nahi hai.</p>
+</div>`:`
+<div class="panel">
+<div class="row"><b>Demo Order #${String(o.id).slice(-5)}</b><span class="tag">${esc(o.status)}</span></div>
 <p><b>${esc(o.food)}</b> — ${esc(o.customer)}</p>
 <p class="muted">Customer ₹${o.amount} | Restaurant ₹${o.base}</p>
 <label>Delivery Partner</label>
@@ -359,7 +377,7 @@ ${delivery.map(d=>d.active?`<option value="${esc(d.name)}" ${o.partner===d.name?
 <select onchange="statusChange(${o.id},this.value)">
 ${["New","Assigned","Preparing","Ready","Picked Up","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
 </select>
-</div>`).join(""):'<div class="empty">Abhi koi demo order nahi hai.</div>';
+</div>`).join(""):'<div class="empty">Abhi koi order nahi hai.</div>';
 
 document.getElementById("settlementList").innerHTML=completed.length?
 completed.map(o=>`
@@ -368,7 +386,39 @@ completed.map(o=>`
 <p class="muted">Restaurant payment ₹${o.base} | Gross margin ₹${o.amount-o.base}</p>
 </div>`).join(""):'<div class="empty">Abhi koi delivered order nahi.</div>';
 }
+async function loadServerOrders(){
+ const message=document.getElementById("serverOrderMessage");
+ message.textContent="Website orders load ho rahe hain...";
+ try{
+   const response=await fetch(API_URL+"/api/orders");
+   if(!response.ok) throw new Error("API response "+response.status);
+   const data=await response.json();
+   if(!Array.isArray(data)) throw new Error("Orders data sahi format mein nahi hai");
+   serverOrders=data.map(o=>({
+     id:o.id,
+     customer:o.customer||"",
+     phone:o.phone||"",
+     address:o.address||"",
+     food:Array.isArray(o.items)?o.items.map(item=>{
+       if(typeof item==="string") return item;
+       return (item.name||item.title||"Food")+(item.quantity?" × "+item.quantity:"");
+     }).join(", "):String(o.items||"Order items"),
+     amount:Number(o.total)||0,
+     base:0,
+     status:o.status||"New",
+     source:"website"
+   }));
+   message.textContent=serverOrders.length
+     ? serverOrders.length+" website order(s) loaded."
+     : "Abhi website se koi order nahi aaya.";
+   render();
+ }catch(error){
+   message.textContent="Orders load nahi hue. API service check karke Refresh Orders dabao.";
+ }
+}
+
 render();
+loadServerOrders();
 </script>
 </body>
 </html>
