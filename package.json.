@@ -1,8 +1,7 @@
-
 {
   "name": "food-hub-mandla",
   "version": "1.0.0",
-  "description": "Food Hub Mandla ordering system",
+  "description": "Food Hub Mandla ordering API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
