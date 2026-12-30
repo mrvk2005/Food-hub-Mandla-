@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,8 +123,8 @@ footer span{color:#ff701f}
     <label for="customerAddress">Delivery Address</label>
     <textarea id="customerAddress" placeholder="House number, street, area, Mandla" required></textarea>
    </div>
-   <button class="submit" type="submit">Place Demo Order</button>
-   <p class="note">Demo only. This form does not send your details or order to a restaurant.</p>
+   <button class="submit" type="submit">Place Order</button>
+   <p class="note">Order submit hone par Food Hub Mandla admin panel mein dikhega.</p>
   </form>
   <div class="confirm" id="confirmation"></div>
  </div>
@@ -262,25 +260,37 @@ function showCheckout(){
  document.getElementById("checkoutForm").style.display="block";
  document.getElementById("checkoutForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function placeOrder(event){
+async function placeOrder(event){
  event.preventDefault();
  if(!Object.keys(cart).length){alert("Your cart is empty!");return}
  const name=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
  const address=document.getElementById("customerAddress").value.trim();
  if(!name||!phone||!address)return;
- let total=0;
- Object.entries(cart).forEach(([id,qty])=>{
-  total+=foods.find(f=>f.id===Number(id)).price*qty;
+ const items=Object.entries(cart).map(([id,qty])=>{
+  const food=foods.find(f=>f.id===Number(id));
+  return {name:food.name,price:food.price,quantity:qty};
  });
- document.getElementById("confirmation").innerHTML=
- `<strong>Demo order details received on this screen!</strong><br>
- Name: ${escapeText(name)}<br>
- Mobile: ${escapeText(phone)}<br>
- Address: ${escapeText(address)}<br>
- Total: ₹${total}<br><br>
- <strong>Note:</strong> This is only a demo. No order has been sent to Food Hub Mandla.`;
- document.getElementById("confirmation").style.display="block";
+ const total=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ const button=document.querySelector("#checkoutForm button[type='submit']");
+ button.disabled=true;button.textContent="Sending Order...";
+ try{
+  const response=await fetch("https://food-hub-mandla-api-vk.onrender.com/api/orders",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({customer:name,phone,address,items,total})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Order submit nahi hua");
+  document.getElementById("confirmation").innerHTML=
+   `<strong>Order received! 🎉</strong><br>Order ID: #${result.order.id}<br>
+   Name: ${escapeText(name)}<br>Mobile: ${escapeText(phone)}<br>
+   Address: ${escapeText(address)}<br>Total: ₹${total}<br><br>
+   Food Hub Mandla aapka order confirm karne ke liye contact karega.`;
+  document.getElementById("confirmation").style.display="block";
+  cart={};updateCart();document.getElementById("checkoutForm").reset();
+ }catch(error){
+  alert("Order send nahi ho paya. Internet check karke dobara try karein. "+error.message);
+ }finally{button.disabled=false;button.textContent="Place Order";}
 }
 function escapeText(s){
  return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
